@@ -5,7 +5,7 @@ description: "制作或质检 3D 剖面科普与代码库/软件架构讲解视�
 # 3D 剖面科普制作与质检
 
 > 上游输入来自 `tech-architecture-fact-check`：三态事实清单（含 sha256 / recheckBy / coverage）、因果四问、软件选题的代码库流水线映射表、专名等价表。本技能不重新做事实调研，只消费并逐镜核对。
-> 工程资产：`scripts/visual_critique_gate.py`、`scripts/asr_cue_resolver.py`、`references/contracts.md`（Schema、阈值表、标签分离与渲染器诊断片段）。
+> 工程资产：`scripts/visual_critique_gate.py`、`scripts/asr_cue_resolver.py`、`scripts/scene_contract_check.py`、`references/contracts.md`（Schema、阈值表、标签分离与渲染器诊断片段）、`references/scene-contract.md`（建模蓝图、几何来源、3D 锚点与运动扫检）。
 
 ## P0 硬门禁（不可绕过）
 1. **事实**：画面中的结构、参数、流向、源码路径必须能对应上游清单编号；`conceptual` 必须有「示意」披露；SKU/版本不得混写。清单缺失或未核验时退回上游，不自行补参数。
@@ -22,6 +22,7 @@ description: "制作或质检 3D 剖面科普与代码库/软件架构讲解视�
 - A 路线：参考图 + Three.js 叠层，适合难重建的复杂曲面。
 - B 路线（推荐）：参考图只作蓝图，Vite + Three.js 程序化真 3D，Playwright + FFmpeg 导出；预览页带 `H` 键 HUD，截图超时 120000ms。
 - C 路线：Blender 真 3D，先实测 `blender --version`、Python、FFmpeg（含 libass）；缺失则停下汇报，不用静图冒充。
+- 几何来源挂在上述路线之下，不另起路线编号：B 可用程序化 Three.js，也可把 Sculta / Blender 导出的 `.glb` 或用户提供的 `.glb/.gltf/.obj/.stl` 放进同一套 `seekTo` 舞台；C 仅指 Blender 原生渲染。建模前探测本机工具，给出一个带理由的推荐，等用户确认后写入 `mechanism_spec.json` 的 `geometry_source`。细则见 `references/scene-contract.md` §2。
 
 ## 2. 叙事与分镜
 - 主片节奏：0:00–0:20 尺度/反常识钩子 → 0:20–1:10 宏观定位与旧方案痛点 → 1:10–4:30 闭合→掀盖→分层深潜（每 60～90 秒最多 1 个新概念，术语随视觉实体出场；复杂主题用「类比 → 简化闭环 → 工程细节」双遍螺旋）→ 4:30–5:30 装回并回到宏观，回答开头悬念，并标出 3 段 Shorts 区间。
@@ -36,6 +37,11 @@ description: "制作或质检 3D 剖面科普与代码库/软件架构讲解视�
 3. 退出码非 0 时按报告处理：未命中补 `aliases`（参考上游专名等价表）；多命中补 `occurrence`/`sentence`；仅句级 ASR 且短语不在句首时补词级 ASR。
 4. 把 `timeline_cues.json` 的 `by_id` 写入场景时间轴，由 `seekTo` 读取。
 
+## 3.5 建模蓝图（写几何之前）
+1. 上游清单校验通过后，写 `mechanism_spec.json`：零件唯一 id、对应事实编号与三态、需要跟随的锚点、运动比例、间隙预算、空间侧别和本题材 `qa_do_not_do`。格式见 `references/scene-contract.md` §1。
+2. 运行 `python3 scripts/scene_contract_check.py spec research/mechanism_spec.json --ledger research/fact_sheet.json --report qa/mechanism_spec_check.json`。ERROR 清零后再建模。清单若只有 Markdown，省略 `--ledger` 并人工核对编号。
+3. 零件 id 同时用于模型节点、锚点报告和标签，避免各写一套名字。
+
 ## 4. 视觉系统
 - 主题适配物理语境与灯光，不套统一暗黑模板；主体标配主柔光 + 冷暖轮廓光 + 棚拍 HDRI，全片色温连贯。
 - PBR 材质诚实：硬边微倒角、接缝与接触阴影、金属粗糙度噪点、PCB 阻焊与丝印；剖切面平整统一；`inferred` 结构可用克制半透明与 `verified` 区分并说明。
@@ -43,6 +49,8 @@ description: "制作或质检 3D 剖面科普与代码库/软件架构讲解视�
 - 不可见现象用独立放大示意插镜或半透明 3D 流带，配「示意」角标；比例放大须注明。
 - 连续缓动运镜，跨数量级缩放保留 ≥ 0.5 秒参照锚点。
 - 标签：3D 锚点 + 细白引导线 + 无框白字；重叠时用 `references/contracts.md` §5 的纯函数分离，给底部字幕留出 12% 安全区。
+- 锚点必须是对应运动零件的子 `Object3D`，每次 `seekTo` 用 `getWorldPosition` 投影到屏幕；禁止手写固定 2D 坐标。投影约定见 `references/scene-contract.md` §5。
+- 剖切可读性按题材选用：前壳跟随真实轮廓并保留细缝、实体剖切面补平整切面、遮挡连杆的次要零件放到后方、要看清内部流动的管路用半剖通道。辉光只给火花和明确高亮，不把金属或陶瓷整片打亮。不因此改成统一暗色棚拍。
 - 复用已验证的 3D 硬件资产与参数化剖面基元，同系列优先复用 ≥ 50%。
 
 ## 5. 软件/代码库架构快讲模式
@@ -71,6 +79,9 @@ description: "制作或质检 3D 剖面科普与代码库/软件架构讲解视�
    `python3 scripts/visual_critique_gate.py verify-lock video-project/qa/review_lock.json --require-approved`
    返回非 0 即旧确认失效，重新预览确认后再锁。
 6. 渲染启动打印 WebGL 渲染器名称（片段见 `references/contracts.md` §6）；终渲用分段渲染与断点续跑，换捕获方案前先做 30 秒基准。
+7. 预览阶段另导出全时长运动扫检 `qa/scene_sweep.json`（短片不少于 200 个时刻），运行：
+   `python3 scripts/scene_contract_check.py sweep qa/scene_sweep.json --spec research/mechanism_spec.json --report qa/scene_sweep_check.json`
+   检查非有限数值、单调量回退、间隙低于预算、可见锚点在相机后方或越出安全区、同屏标签超过 2。扫检不替代联系表人工检查，也不替代预览确认哈希锁。
 
 ## 8. 包装（建议）
 - 简介附 3～5 条一手出处（对应清单 sha256 / recheckBy）与示意/简化说明。
