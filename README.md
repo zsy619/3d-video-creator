@@ -15,9 +15,11 @@
 │   │   ├── SKILL.md
 │   │   ├── scripts/
 │   │   │   ├── visual_critique_gate.py
-│   │   │   └── asr_cue_resolver.py
+│   │   │   ├── asr_cue_resolver.py
+│   │   │   └── scene_contract_check.py
 │   │   └── references/
-│   │       └── contracts.md
+│   │       ├── contracts.md
+│   │       └── scene-contract.md
 │   └── tech-architecture-fact-check/    # 上游：调研与事实核验
 │       ├── SKILL.md
 │       ├── scripts/
@@ -76,6 +78,12 @@ python3 skills/3d-science-cutaway-production/scripts/visual_critique_gate.py \
 python3 qa-tools/verify_output_vertical.py final.mp4 --expected-duration 64 --report qa.json
 python3 qa-tools/verify_output_vertical.py final.mp4 \
   --width 1920 --height 1080 --expected-fps 24 --expected-duration 330 --report qa.json
+
+# 下游：建模蓝图与全时长运动/锚点扫检
+python3 skills/3d-science-cutaway-production/scripts/scene_contract_check.py \
+  spec research/mechanism_spec.json --ledger research/fact_sheet.json --report qa/mechanism_spec_check.json
+python3 skills/3d-science-cutaway-production/scripts/scene_contract_check.py \
+  sweep qa/scene_sweep.json --spec research/mechanism_spec.json --report qa/scene_sweep_check.json
 ```
 
 各脚本可用 `--help` 查看完整参数。Schema、阈值与模板见对应 `references/` 与 `qa-tools/`。
