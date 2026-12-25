@@ -1,0 +1,29 @@
+{
+  "说明": "事实清单模板（verified/inferred/conceptual 三态），改编自 init_blender_education_project.py 的 claim_ledger 结构。",
+  "claims": [
+    {
+      "id": "c01",
+      "statement": "<部件/因果/数字>",
+      "status": "verified",
+      "source": "<URL或资料>",
+      "locator": "<页/节/图>",
+      "position_flow": "<真实位置、流向或运动方向>",
+      "visual_treatment": "literal",
+      "used_in_stage": [
+        2
+      ]
+    },
+    {
+      "id": "c02",
+      "statement": "<教学抽象，如气流用青色微粒示意>",
+      "status": "conceptual",
+      "source": "",
+      "locator": "",
+      "position_flow": "",
+      "visual_treatment": "旁白一句披露 + 视觉上与写实运动区分",
+      "used_in_stage": [
+        3
+      ]
+    }
+  ]
+}

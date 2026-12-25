@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Large media and render outputs
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.aac
+*.flac
+*.m4a
+*.ogg
+
+# Temporary / QA artifacts
+*.tmp
+*.temp
+*.log
+.cache/
+qa/*.json
+!qa-tools/*.json
+review_lock.json
+timeline_cues.json
+cue_report.json
+ledger_check.json
+measure_*.json

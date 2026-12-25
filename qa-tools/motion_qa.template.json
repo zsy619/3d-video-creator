@@ -1,0 +1,141 @@
+{
+  "说明": "改编自 make-blender-education-video-skill 的 motion_qa.template.json（MIT）。每个阶段取入/中/出三帧，确认主体状态在忽略镜头运动后仍有变化。",
+  "project": "<slug>",
+  "policy": {
+    "preview_scope": "预览确认只批准视觉与节奏；动效质量以本表三联帧为准",
+    "camera_motion_counts_as_process_animation": false,
+    "static_substitute_allowed_for_core_stages_2_3_4": false
+  },
+  "stages": [
+    {
+      "id": "stage_01",
+      "narration_keyword_asr": "<起始词与 asr_timestamps.json 时间>",
+      "dominant_subject_action": "<该阶段被点名部件的主动作：旋转/点亮/脉冲/粒子流/剖切推进>",
+      "start_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_01_in.png",
+        "state": ""
+      },
+      "mid_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_01_mid.png",
+        "state": ""
+      },
+      "end_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_01_out.png",
+        "state": ""
+      },
+      "subject_change_visible_without_camera_motion": false,
+      "named_part_is_moving_at_keyword": false,
+      "static_substitute_only_camera_push": false,
+      "claim_status": "verified | inferred | conceptual",
+      "review_status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_02",
+      "narration_keyword_asr": "<起始词与 asr_timestamps.json 时间>",
+      "dominant_subject_action": "<该阶段被点名部件的主动作：旋转/点亮/脉冲/粒子流/剖切推进>",
+      "start_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_02_in.png",
+        "state": ""
+      },
+      "mid_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_02_mid.png",
+        "state": ""
+      },
+      "end_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_02_out.png",
+        "state": ""
+      },
+      "subject_change_visible_without_camera_motion": false,
+      "named_part_is_moving_at_keyword": false,
+      "static_substitute_only_camera_push": false,
+      "claim_status": "verified | inferred | conceptual",
+      "review_status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_03",
+      "narration_keyword_asr": "<起始词与 asr_timestamps.json 时间>",
+      "dominant_subject_action": "<该阶段被点名部件的主动作：旋转/点亮/脉冲/粒子流/剖切推进>",
+      "start_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_03_in.png",
+        "state": ""
+      },
+      "mid_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_03_mid.png",
+        "state": ""
+      },
+      "end_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_03_out.png",
+        "state": ""
+      },
+      "subject_change_visible_without_camera_motion": false,
+      "named_part_is_moving_at_keyword": false,
+      "static_substitute_only_camera_push": false,
+      "claim_status": "verified | inferred | conceptual",
+      "review_status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_04",
+      "narration_keyword_asr": "<起始词与 asr_timestamps.json 时间>",
+      "dominant_subject_action": "<该阶段被点名部件的主动作：旋转/点亮/脉冲/粒子流/剖切推进>",
+      "start_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_04_in.png",
+        "state": ""
+      },
+      "mid_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_04_mid.png",
+        "state": ""
+      },
+      "end_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_04_out.png",
+        "state": ""
+      },
+      "subject_change_visible_without_camera_motion": false,
+      "named_part_is_moving_at_keyword": false,
+      "static_substitute_only_camera_push": false,
+      "claim_status": "verified | inferred | conceptual",
+      "review_status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "stage_05",
+      "narration_keyword_asr": "<起始词与 asr_timestamps.json 时间>",
+      "dominant_subject_action": "<该阶段被点名部件的主动作：旋转/点亮/脉冲/粒子流/剖切推进>",
+      "start_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_05_in.png",
+        "state": ""
+      },
+      "mid_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_05_mid.png",
+        "state": ""
+      },
+      "end_frame": {
+        "time_s": 0,
+        "evidence": "preview/motion/stage_05_out.png",
+        "state": ""
+      },
+      "subject_change_visible_without_camera_motion": false,
+      "named_part_is_moving_at_keyword": false,
+      "static_substitute_only_camera_push": false,
+      "claim_status": "verified | inferred | conceptual",
+      "review_status": "pending",
+      "notes": ""
+    }
+  ]
+}
