@@ -169,6 +169,8 @@ python3 scripts/scene_contract_check.py sweep qa/scene_sweep.json \
 - 同一时刻可见标签超过 2 个。
 - `mechanism_spec` 里 `anchor_required: true` 的零件从未出现在报告中。
 
+每个样本增加当前主体 `hero_id`、主体屏幕占比 `hero_screen_ratio` 和主体中心是否在画内 `hero_center_in_frame`。主体占比 < 0.12 或中心出画即失败。标签可见时记录引导线是否进入底部 12% 字幕安全区，进入即失败。
+
 扫检通过不等于画面合格。标签互相重叠、标签压住主体、材质和事实错误，仍按视觉自评和人工联系表处理。扫检也不能替代预览确认哈希锁。
 
 ## 7. 明确不从该开源技能搬入的做法

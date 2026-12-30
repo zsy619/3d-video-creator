@@ -16,7 +16,8 @@
 │   │   ├── scripts/
 │   │   │   ├── visual_critique_gate.py
 │   │   │   ├── asr_cue_resolver.py
-│   │   │   └── scene_contract_check.py
+│   │   │   ├── scene_contract_check.py
+│   │   │   └── temporal_scan.py
 │   │   └── references/
 │   │       ├── contracts.md
 │   │       └── scene-contract.md
@@ -28,10 +29,14 @@
 │           └── templates.md
 ├── rules/
 │   ├── CHANNEL_RULES.md                 # 频道定位与产线硬约束
+│   ├── global/                          # 2026-12-30 追加到全局规则的 3D 剖面条款
+│   │   ├── scene-transition-smooth-20261214.md
+│   │   └── 3d-blender-refinement-20261226.md
 │   ├── SOP.md                           # 一条龙制作流程
 │   └── PROMPTS.md                       # 版本化提示词库
 └── qa-tools/
     ├── verify_output_vertical.py        # 成片结构 / 编码 / 响度验收
+    ├── temporal_scan.py                 # 全片时间扫描：黑场 / 空白 / 闪切 / 近静止 / 黑边 / 码率
     ├── motion_qa.template.json          # 动效三联帧自检表
     ├── claim_ledger.template.json       # 三态事实清单模板
     └── README.md
@@ -49,7 +54,7 @@
 
 ## 脚本快速使用
 
-依赖：Python 3；`visual_critique_gate.py` 另需 Pillow 与 numpy；`verify_output_vertical.py` 需要本机 `ffmpeg` / `ffprobe`。
+依赖：Python 3；`visual_critique_gate.py` 另需 Pillow 与 numpy；`verify_output_vertical.py` 需要本机 `ffmpeg` / `ffprobe`；`temporal_scan.py` 需要 numpy 与 `ffmpeg` / `ffprobe`，Pillow 可选。
 
 ```bash
 # 上游：计算来源快照 sha256，并校验三态事实清单
@@ -84,6 +89,9 @@ python3 skills/3d-science-cutaway-production/scripts/scene_contract_check.py \
   spec research/mechanism_spec.json --ledger research/fact_sheet.json --report qa/mechanism_spec_check.json
 python3 skills/3d-science-cutaway-production/scripts/scene_contract_check.py \
   sweep qa/scene_sweep.json --spec research/mechanism_spec.json --report qa/scene_sweep_check.json
+
+# 成片：全片时间扫描（黑场 / 灰空白 / 短闪切计数须为 0）与切点加密接触表
+python3 qa-tools/temporal_scan.py final.mp4 --out qa/temporal_scan.json --sheets qa/cut_sheets
 ```
 
 各脚本可用 `--help` 查看完整参数。Schema、阈值与模板见对应 `references/` 与 `qa-tools/`。

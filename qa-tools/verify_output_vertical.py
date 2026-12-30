@@ -28,7 +28,7 @@ def main():
     p.add_argument("--expected-duration", type=float)
     p.add_argument("--duration-tolerance", type=float, default=0.30)
     p.add_argument("--channels", type=int, default=0, help="0=不检查声道数；单声道母带转立体声/单声道均可")
-    p.add_argument("--max-true-peak", type=float, default=-1.4, help="dBTP 上限；产线硬约束 -1.5 dBTP，留 0.1 余量")
+    p.add_argument("--max-true-peak", type=float, default=-1.5, help="dBTP 上限；产线硬约束 -1.5 dBTP")
     p.add_argument("--skip-decode", action="store_true")
     p.add_argument("--skip-loudness", action="store_true")
     p.add_argument("--report", type=Path)

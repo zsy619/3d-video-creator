@@ -3,7 +3,7 @@
 > 套件根目录：`/workspace/outputs/video-team/3d-cutaway-science-kit/`  
 > 提示词库：`PROMPTS.md`（当前默认 `v1.5`）；成片/动效 QA 工具：`qa-tools/`  
 > 工程模板：`template-project/`  
-> 默认语言：简体中文｜默认画幅：9:16 竖屏（1080×1920，60fps，bt709）｜默认主发平台：微信视频号
+> 默认语言：简体中文｜主片默认 16:9 `1920×1080` 24fps；Shorts 为 9:16 `1080×1920` 60fps，bt709｜默认主发平台：微信视频号
 
 ---
 
@@ -101,6 +101,7 @@
 6. **确认后终渲（`渲染成片`）**：
    - 执行 `npm run render:final`，输出 `1080×1920`、`60fps`、H.264 `yuv420p` `bt709`、AAC 48kHz 192k、`+faststart` 最终 MP4；
    - 跑 `ffprobe` + `md5sum` + 抽取 3 处关键帧 `Read` 核验，汇报完整参数、文件大小与 md5。
+   - 终渲验收增加全片黑场/空白/闪切扫描、黑边、近静止和主体在画检查，不能只抽 3 处关键帧。黑场、灰空白、短闪切计数必须为 0。可用 `python3 qa-tools/temporal_scan.py <成片> --out qa/temporal_scan.json --sheets qa/cut_sheets`。
    - **（v1.3，可选增强）** 追加 `python3 qa-tools/verify_output_vertical.py <成片> --expected-duration <秒> --report qa.json`：校验分辨率/帧率/avc1/yuv420p/bt709/AAC 48k/帧数/全量解码/真峰值，结果随报告一并汇报。
 
 ### 步骤六：`配封面文案`
@@ -116,7 +117,7 @@
 
 ---
 
-## 八、可选：Blender 真 3D 工程路线（v1.3 新增，**默认关闭**，须老朱明确点名启用）
+## 八、Blender 精修路线（v1.3 新增；2026-12-30 起硬表面主件优先 Blender 精修，与已安装技能及 3D-BLENDER-20261226 一致，不再默认关闭）
 
 > 来源：`sunxiayi/make-blender-education-video-skill`（MIT）的方法论改编。**不替代、不修改**第三章的「5 图 + Three.js + Playwright + FFmpeg」主产线；主产线的全部硬约束（Qwen3-TTS 1.25x、预览先行、9:16 1080×1920 60fps、中文字幕、封面文案与 lint、发布红线）在本路线同样有效。
 
